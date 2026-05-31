@@ -33,10 +33,6 @@ public class ApiDocsConfiguration {
                                         
                                         ## Каналы
                                         `EMAIL`, `SMS`, `TELEGRAM`, `FILE`.
-                                        
-                                        ## Docker
-                                        `docker compose up -d` — сервисы `db`, `schema-migrate`, `sms-emulator`.
-                                        Настройки — `application.yml` (`auth.token`, `mail-channel`, `smpp-gateway`, `bot-api`, `code-file`).
                                         """)
                         .contact(new Contact().name("OtpGuard").email("dev@example.com"))
                         .license(new License().name("MIT").url("https://opensource.org/licenses/MIT")))
