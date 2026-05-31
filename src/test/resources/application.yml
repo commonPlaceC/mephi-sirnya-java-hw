@@ -1,0 +1,40 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
+
+auth:
+  token:
+    signing-key: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    lifetime-ms: 3600000
+
+code-file:
+  path: ./build/test-codes.log
+
+verification:
+  maintenance:
+    stale-scan-ms: 60000
+
+smpp-gateway:
+  host: localhost
+  port: 2775
+  system-id: test
+  password: test
+  system-type: TEST
+  source-addr: TEST
+
+mail-channel:
+  username: test@example.com
+  password: test
+  from: test@example.com
+  mail:
+    smtp:
+      host: localhost
+      port: 1025
+      auth: false
+      starttls:
+        enable: false
+
+bot-api:
+  bot-token: test-token

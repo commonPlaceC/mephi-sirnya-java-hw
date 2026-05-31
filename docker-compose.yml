@@ -1,0 +1,50 @@
+name: otpguard-stack
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: og-postgres
+    environment:
+      POSTGRES_DB: otpguard
+      POSTGRES_USER: guard
+      POSTGRES_PASSWORD: guard
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U guard -d otpguard"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  schema-migrate:
+    image: flyway/flyway:11-alpine
+    container_name: og-flyway
+    depends_on:
+      db:
+        condition: service_healthy
+    command: -connectRetries=60 migrate
+    environment:
+      FLYWAY_URL: jdbc:postgresql://db:5432/otpguard
+      FLYWAY_USER: guard
+      FLYWAY_PASSWORD: guard
+      FLYWAY_BASELINE_ON_MIGRATE: "true"
+      FLYWAY_LOCATIONS: filesystem:/flyway/sql
+    volumes:
+      - ./src/main/resources/db/migration:/flyway/sql:ro
+    restart: "no"
+
+  sms-emulator:
+    image: bitsensedev/smpp-sim:latest
+    container_name: og-smpp
+    platform: linux/amd64
+    ports:
+      - "2775:2775"
+      - "8989:8989"
+    volumes:
+      - ./docker/sms-emulator/gateway.properties:/smppsim/conf/smppsim.props:ro
+      - sms-capture-data:/smppsim/captures
+    restart: unless-stopped
+
+volumes:
+  sms-capture-data:
